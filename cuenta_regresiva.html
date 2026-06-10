@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camino al Reencuentro 🇨🇱 ✈️ 🇨🇺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO DEGRADADO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Degradado cálido: Evoca el amanecer sobre el océano */
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364, #fc5c7d, #6a82fb);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            color: #ffffff;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animación sutil para el fondo */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- CONTENEDOR GLASSMORPHISM --- */
+        .container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- ENCABEZADOS Y DETALLES --- */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 35px;
+        }
+
+        /* --- CUENTA REGRESIVA --- */
+        .countdown-wrapper {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            display: block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        /* Estilo especial para los milisegundos para denotar velocidad */
+        #ms {
+            font-size: 2rem;
+            color: #ff9a9e; 
+            font-weight: 400;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        /* --- SECCIÓN DE LA FRASE DEL DÍA --- */
+        .phrase-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 25px;
+            margin-top: 15px;
+        }
+
+        .phrase-box i {
+            display: block;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- RESPONSIVIDAD (MÓVILES) --- */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            .subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 25px;
+            }
+            .countdown-wrapper {
+                grid-template-columns: repeat(3, 1fr); /* Pasa a 3 columnas en móviles pequeños */
+                gap: 10px;
+            }
+            /* Hacemos que falten horas/min/seg/ms se acomoden mejor */
+            .time-box {
+                padding: 12px 5px;
+            }
+            .number {
+                font-size: 1.8rem;
+            }
+            #ms {
+                font-size: 1.5rem;
+            }
+            .phrase-box i {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .countdown-wrapper {
+                grid-template-columns: repeat(2, 1fr); /* Extremo: 2 columnas */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Camino al Reencuentro 🇨🇱 ✈️ 🇨🇺</h1>
+        <p class="subtitle">Cada segundo es un paso más cerca. ¡Falta un día menos para abrazarnos!</p>
+
+        <div class="countdown-wrapper">
+            <div class="time-box">
+                <span class="number" id="days">00</span>
+                <span class="label">Días</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Min</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Seg</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="ms">000</span>
+                <span class="label">Ms</span>
+            </div>
+        </div>
+
+        <div class="phrase-box">
+            <i id="daily-phrase">"El amor no conoce de distancias, porque siempre encuentra la manera de unir los corazones."</i>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN DE LA FECHA OBJETIVO ---
+        // 29 de Agosto de 2026 a las 00:00:00 (Hora local)
+        const targetDate = new Date('2026-08-29T00:00:00').getTime();
+
+        // --- LISTA DE FRASES MOTIVADORAS (10 frases) ---
+        const lovePhrases = [
+            "«La distancia es temporal, pero nuestro amor es para siempre. Un día más superado.»",
+            "«No importa la distancia que nos separe, nos une el mismo cielo y el mismo deseo de vernos.»",
+            "«El destino de dos corazones que se aman es encontrarse, sin importar cuántos kilómetros haya en medio.»",
+            "«La espera es dura, pero la recompensa de volver a abrazarte lo vale absolutamente todo.»",
+            "«Kilómetros menos, días menos... cada amanecer es una página tachada en el calendario de la espera.»",
+            "«No hay distancia que pueda borrar el recuerdo de tus abrazos, ni tiempo que apague este amor.»",
+            "«Estamos a un día más cerca de ese momento en que el tiempo se detendrá en nuestro abrazo.»",
+            "«La distancia solo asusta a los amores cobardes, a los verdaderos los agiganta como el nuestro.»",
+            "«Falta poco para cambiar las pantallas por tu mirada y los mensajes por tus besos.»",
+            "«Separados por la geografía, unidos por el latido del mismo amor. Chile y Cuba nunca estuvieron tan cerca.»"
+        ];
+
+        // --- LÓGICA DE LA FRASE DIARIA ---
+        function setDailyPhrase() {
+            const today = new Date();
+            // Creamos un identificador único basado en el año, mes y día actual del sistema
+            const dateIdentifier = today.getFullYear() + today.getMonth() + today.getDate();
+            // Usamos el residuo para seleccionar un índice de la lista de manera consistente cada día
+            const phraseIndex = dateIdentifier % lovePhrases.length;
+            
+            document.getElementById('daily-phrase').innerText = lovePhrases[phraseIndex];
+        }
+
+        // --- LÓGICA DE LA CUENTA REGRESIVA ---
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // Si ya se cumplió la fecha objetivo
+            if (difference <= 0) {
+                document.querySelector('.container').innerHTML = `
+                    <h1>¡Llegó el Día! 🇨🇱 ❤️ 🇨🇺</h1>
+                    <p class="subtitle" style="margin-bottom: 0;">El reencuentro más esperado ya está aquí. ¡A abrazarse fuerte!</p>
+                `;
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            // Cálculos matemáticos para pasar de milisegundos a unidades de tiempo
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            const milliseconds = Math.floor(difference % 1000);
+
+            // Inyectar los valores en el HTML formateados con ceros a la izquierda
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            document.getElementById('ms').innerText = String(milliseconds).padStart(3, '0');
+        }
+
+        // --- INICIALIZACIÓN ---
+        setDailyPhrase();
+        // Ejecutamos la actualización de la cuenta cada 1 milisegundo para una fluidez total
+        const countdownInterval = setInterval(updateCountdown, 1);
+    </script>
+</body>
+</html>
