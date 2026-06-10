@@ -6,10 +6,10 @@
     <title>Camino al Reencuentro 🇨🇱 ✈️ 🇨🇺</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
     
     <style>
-        /* --- ESTILOS GENERALES Y FONDO DEGRADADO --- */
+        /* --- ESTILOS GENERALES Y ANIMACIÓN DE COLORES --- */
         * {
             margin: 0;
             padding: 0;
@@ -22,145 +22,179 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Degradado cálido: Evoca el amanecer sobre el océano */
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364, #fc5c7d, #6a82fb);
+            /* Fondo con múltiples colores vivos que transicionan de manera espectacular */
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53, #feca57, #ff9ff3, #48dbfb, #54a0ff, #a55eea);
             background-size: 400% 400%;
-            animation: gradientAnimation 15s ease infinite;
-            color: #ffffff;
+            animation: gradientShift 20s ease infinite;
             padding: 20px;
-            overflow-x: hidden;
+            overflow: hidden; /* Evita barras de desplazamiento por los corazones */
+            position: relative;
         }
 
-        /* Animación sutil para el fondo */
-        @keyframes gradientAnimation {
+        @keyframes gradientShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* --- CONTENEDOR GLASSMORPHISM --- */
+        /* --- EFECTO CORAZONES FLOTANTES --- */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL (GLASSMORPHISM IDÉNTICO) --- */
         .container {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px;
-            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 35px;
+            padding: 50px 40px;
             width: 100%;
-            max-width: 750px;
+            max-width: 900px;
             text-align: center;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            z-index: 10; /* Por encima de los corazones */
         }
 
-        /* --- ENCABEZADOS Y DETALLES --- */
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
+        /* --- ETIQUETA SUPERIOR REDONDEADA --- */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 20px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d63031;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            text-transform: uppercase;
         }
 
+        /* --- TÍTULOS PRINCIPALES --- */
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1e272e;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: #ff4757;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* --- FRASE DEL DÍA --- */
         .subtitle {
-            font-size: 1.1rem;
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 35px;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #2f3542;
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            line-height: 1.5;
         }
 
-        /* --- CUENTA REGRESIVA --- */
+        /* --- GRID DE TARJETAS DE TIEMPO --- */
         .countdown-wrapper {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 35px;
+            gap: 15px;
         }
 
+        /* --- TARJETAS INDIVIDUALES --- */
         .time-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 15px 5px;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 20px;
+            padding: 20px 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
             transition: transform 0.3s ease;
         }
 
         .time-box:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
         }
 
         .number {
-            font-size: 2.5rem;
-            font-weight: 600;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ff4757;
             display: block;
             line-height: 1;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
-        /* Estilo especial para los milisegundos para denotar velocidad */
+        /* El bloque de milisegundos mantiene su tipografía robusta */
         #ms {
-            font-size: 2rem;
-            color: #ff9a9e; 
-            font-weight: 400;
+            color: #ff4757;
         }
 
         .label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 400;
+            color: #57606f;
+            font-weight: 600;
         }
 
-        /* --- SECCIÓN DE LA FRASE DEL DÍA --- */
-        .phrase-box {
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            padding-top: 25px;
-            margin-top: 15px;
-        }
-
-        .phrase-box i {
-            display: block;
-            font-size: 1.15rem;
-            font-style: italic;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.95);
-            font-weight: 300;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* --- RESPONSIVIDAD (MÓVILES) --- */
-        @media (max-width: 600px) {
+        /* --- RESPONSIVIDAD (PANTALLAS CHICAS) --- */
+        @media (max-width: 768px) {
             h1 {
-                font-size: 1.6rem;
+                font-size: 2rem;
             }
             .subtitle {
                 font-size: 0.95rem;
-                margin-bottom: 25px;
             }
             .countdown-wrapper {
-                grid-template-columns: repeat(3, 1fr); /* Pasa a 3 columnas en móviles pequeños */
+                grid-template-columns: repeat(3, 1fr);
                 gap: 10px;
             }
-            /* Hacemos que falten horas/min/seg/ms se acomoden mejor */
             .time-box {
-                padding: 12px 5px;
+                padding: 15px 5px;
             }
             .number {
-                font-size: 1.8rem;
-            }
-            #ms {
-                font-size: 1.5rem;
-            }
-            .phrase-box i {
-                font-size: 1rem;
+                font-size: 1.7rem;
             }
         }
 
-        @media (max-width: 400px) {
+        @media (max-width: 480px) {
             .countdown-wrapper {
-                grid-template-columns: repeat(2, 1fr); /* Extremo: 2 columnas */
+                grid-template-columns: repeat(2, 1fr);
+            }
+            /* Hacemos que el bloque de ms ocupe ancho completo si queda impar */
+            .time-box:last-child {
+                grid-column: span 2;
             }
         }
     </style>
@@ -168,8 +202,14 @@
 <body>
 
     <div class="container">
-        <h1>Camino al Reencuentro 🇨🇱 ✈️ 🇨🇺</h1>
-        <p class="subtitle">Cada segundo es un paso más cerca. ¡Falta un día menos para abrazarnos!</p>
+        
+        <div class="badge">
+            <span>✈️ Camino al reencuentro 🇨🇱 ✈️ 🇨🇺</span>
+        </div>
+
+        <h1>Falta un día menos <em>para abrazarnos</em></h1>
+        
+        <p class="subtitle" id="daily-phrase">La distancia es solo un tiempo de espera para el momento en que nuestras vidas se vuelvan a unir.</p>
 
         <div class="countdown-wrapper">
             <div class="time-box">
@@ -182,87 +222,107 @@
             </div>
             <div class="time-box">
                 <span class="number" id="minutes">00</span>
-                <span class="label">Min</span>
+                <span class="label">Minutos</span>
             </div>
             <div class="time-box">
                 <span class="number" id="seconds">00</span>
-                <span class="label">Seg</span>
+                <span class="label">Segundos</span>
             </div>
             <div class="time-box">
                 <span class="number" id="ms">000</span>
-                <span class="label">Ms</span>
+                <span class="label">Milisegundos</span>
             </div>
-        </div>
-
-        <div class="phrase-box">
-            <i id="daily-phrase">"El amor no conoce de distancias, porque siempre encuentra la manera de unir los corazones."</i>
         </div>
     </div>
 
     <script>
-        // --- CONFIGURACIÓN DE LA FECHA OBJETIVO ---
-        // 29 de Agosto de 2026 a las 00:00:00 (Hora local)
+        // --- CONFIGURACIÓN DE LA FECHA DE DESTINO ---
         const targetDate = new Date('2026-08-29T00:00:00').getTime();
 
-        // --- LISTA DE FRASES MOTIVADORAS (10 frases) ---
+        // --- SISTEMA DE FRASES DIARIAS ---
         const lovePhrases = [
-            "«La distancia es temporal, pero nuestro amor es para siempre. Un día más superado.»",
-            "«No importa la distancia que nos separe, nos une el mismo cielo y el mismo deseo de vernos.»",
-            "«El destino de dos corazones que se aman es encontrarse, sin importar cuántos kilómetros haya en medio.»",
-            "«La espera es dura, pero la recompensa de volver a abrazarte lo vale absolutamente todo.»",
-            "«Kilómetros menos, días menos... cada amanecer es una página tachada en el calendario de la espera.»",
-            "«No hay distancia que pueda borrar el recuerdo de tus abrazos, ni tiempo que apague este amor.»",
-            "«Estamos a un día más cerca de ese momento en que el tiempo se detendrá en nuestro abrazo.»",
-            "«La distancia solo asusta a los amores cobardes, a los verdaderos los agiganta como el nuestro.»",
-            "«Falta poco para cambiar las pantallas por tu mirada y los mensajes por tus besos.»",
-            "«Separados por la geografía, unidos por el latido del mismo amor. Chile y Cuba nunca estuvieron tan cerca.»"
+            "La distancia es solo un tiempo de espera para el momento en que nuestras vidas se vuelvan a unir.",
+            "Cada día superado es veinticuatro horas menos para estar en el mismo lugar y borrar la distancia.",
+            "No importa los kilómetros que marquen los mapas, nuestros corazones laten exactamente al mismo ritmo.",
+            "La espera es dura, pero la recompensa de volver a abrazarte en Cuba lo vale absolutamente todo.",
+            "Estamos a un amanecer menos de cruzar los cielos y fundirnos en ese abrazo eterno que tanto soñamos.",
+            "El amor verdadero no conoce de fronteras; traza caminos invisibles entre Chile y Cuba cada segundo.",
+            "Falta muy poco para dejar de contar los días en el calendario y empezar a contar nuestros besos.",
+            "Ninguna distancia es lo suficientemente grande como para disminuir este amor que no para de crecer.",
+            "Cada tic-tac del reloj nos acerca con fuerza al instante en que el tiempo se detenga entre tus brazos.",
+            "Separados temporalmente por la geografía, pero eternamente unidos por la promesa de nuestro reencuentro."
         ];
 
-        // --- LÓGICA DE LA FRASE DIARIA ---
         function setDailyPhrase() {
             const today = new Date();
-            // Creamos un identificador único basado en el año, mes y día actual del sistema
             const dateIdentifier = today.getFullYear() + today.getMonth() + today.getDate();
-            // Usamos el residuo para seleccionar un índice de la lista de manera consistente cada día
             const phraseIndex = dateIdentifier % lovePhrases.length;
-            
             document.getElementById('daily-phrase').innerText = lovePhrases[phraseIndex];
         }
 
-        // --- LÓGICA DE LA CUENTA REGRESIVA ---
+        // --- SISTEMA DE CUENTA REGRESIVA ---
         function updateCountdown() {
             const now = new Date().getTime();
             const difference = targetDate - now;
 
-            // Si ya se cumplió la fecha objetivo
             if (difference <= 0) {
                 document.querySelector('.container').innerHTML = `
-                    <h1>¡Llegó el Día! 🇨🇱 ❤️ 🇨🇺</h1>
-                    <p class="subtitle" style="margin-bottom: 0;">El reencuentro más esperado ya está aquí. ¡A abrazarse fuerte!</p>
+                    <div class="badge"><span>❤️ ¡LLEGÓ EL MOMENTO! ❤️</span></div>
+                    <h1>¡Por fin juntos! <em>Chile y Cuba se unen</em></h1>
+                    <p class="subtitle">La espera terminó. Disfruten cada segundo de su hermoso reencuentro.</p>
                 `;
                 clearInterval(countdownInterval);
                 return;
             }
 
-            // Cálculos matemáticos para pasar de milisegundos a unidades de tiempo
             const days = Math.floor(difference / (1000 * 60 * 60 * 24));
             const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((difference % (1000 * 60)) / 1000);
             const milliseconds = Math.floor(difference % 1000);
 
-            // Inyectar los valores en el HTML formateados con ceros a la izquierda
-            document.getElementById('days').innerText = String(days).padStart(2, '0');
-            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
-            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            document.getElementById('days').innerText = String(days);
+            document.getElementById('hours').innerText = String(hours);
+            document.getElementById('minutes').innerText = String(minutes);
+            document.getElementById('seconds').innerText = String(seconds);
             document.getElementById('ms').innerText = String(milliseconds).padStart(3, '0');
         }
 
-        // --- INICIALIZACIÓN ---
+        // --- GENERADOR DE CORAZONES FLOTANTES ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            // Usamos el caracter emoji del corazón transparente/blanco para que se mimetice con el fondo
+            heart.innerHTML = '❤️';
+            
+            // Posición horizontal aleatoria a lo largo de toda la pantalla
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio para dar sensación de profundidad
+            const size = Math.random() * 20 + 15; // Entre 15px y 35px
+            heart.style.fontSize = size + 'px';
+            
+            // Velocidad y retraso aleatorio para romper la simetría
+            const duration = Math.random() * 4 + 5; // Entre 5s y 9s
+            heart.style.animationDuration = duration + 's';
+            
+            // Transparencias sutiles para no saturar la vista
+            heart.style.opacity = Math.random() * 0.4 + 0.2;
+
+            document.body.appendChild(heart);
+
+            // Se elimina el elemento cuando termina la animación para no sobrecargar el navegador
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // --- INICIALIZADORES ---
         setDailyPhrase();
-        // Ejecutamos la actualización de la cuenta cada 1 milisegundo para una fluidez total
         const countdownInterval = setInterval(updateCountdown, 1);
+        
+        // Genera un corazón nuevo continuamente cada 400 milisegundos
+        setInterval(createHeart, 400);
     </script>
 </body>
 </html>
